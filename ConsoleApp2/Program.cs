@@ -23,26 +23,28 @@ Chosse an option:
     switch (option)
     {
         case 1: 
-            Console.WriteLine("Enter the task's name and description please");
+            Console.WriteLine("Enter the task's id, name and status please");
             
             string id = Console.ReadLine();
             string name = Console.ReadLine();
-            string description = Console.ReadLine();
             string status = Console.ReadLine();
-            tasks.Add(new Task(id, name, description, status));
+            tasks.Add(new Task(id, name, status));
             break;
         case 2:
+            Console.WriteLine($"List of task");
             foreach (var task in tasks)
             {
-                Console.WriteLine("from case 2"+task.Name);
+                Console.WriteLine($" Task id: {task.Id}");
+                Console.WriteLine($" Task name: {task.Name}");
             }
             break;
         case 3:
+            Console.WriteLine($"Seek task by id");
             string idSearch = Console.ReadLine();
             var result = tasks.Where(task => task.Id == idSearch).Select(task => new { task.Name, task.Id });
             foreach (var task in result)
             {
-                Console.WriteLine("from the result of where "+task.Id+ task.Name);
+                Console.WriteLine("Task by id"+task.Id+ task.Name);
             }
             break;
         case 4:
@@ -64,15 +66,13 @@ class Task
 {
     public string Id;
     public string Name;
-    public string Description;
     public string Status;
     public DateTime CreatedAt = DateTime.Now;
 
-    public Task(string id,string name, string description, string status)
+    public Task(string id,string name, string status)
     {
         this.Id = id;
         this.Name = name;
-        this.Description = description;
         this.Status = status;
     }
 }
